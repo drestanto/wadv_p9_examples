@@ -1,0 +1,22 @@
+// prisma/schema.prisma
+// Web Advanced Development — P9
+// Auth API: User dengan role (user | admin)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Ganti ke "mysql" kalau pakai MySQL
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String   // disimpan sebagai bcrypt hash — JANGAN simpan plaintext
+  role      String   @default("user")  // "user" | "admin"
+  createdAt DateTime @default(now())
+}
